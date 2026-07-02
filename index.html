@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beatriz Farias — Portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Yellowtail&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAFAF7;
+    --ink:#0A0A0A;
+    --muted:#63625E;
+    --line:rgba(10,10,10,0.12);
+    --line-strong:#0A0A0A;
+    --accent:#D62839;
+    --accent-dim:rgba(214,40,57,0.12);
+    --paper:#FFFFFF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-weight:400;
+    line-height:1.65;
+  }
+  a{color:inherit; text-decoration:none;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .mast-font{font-family:'Anton', sans-serif; font-weight:400;}
+  .script{font-family:'Yellowtail', cursive; font-weight:400;}
+  .block-font{font-family:'Archivo Black', sans-serif; font-weight:400;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+
+  .tag-label{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--accent);
+    display:inline-flex; align-items:center; gap:8px; margin-bottom:10px;
+  }
+  .tag-label::before{content:'//'; color:var(--muted);}
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky; top:0; z-index:60;
+    background:rgba(250,250,247,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1.5px solid var(--line-strong);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; padding:16px 28px;}
+  .navlogo{font-family:'IBM Plex Mono', monospace; font-size:14px; font-weight:600;}
+  .navlogo .dot{color:var(--accent);}
+  .navlinks{display:flex; gap:26px; font-family:'IBM Plex Mono', monospace; font-size:13px;}
+  .navlinks a{color:var(--muted); transition:color .2s;}
+  .navlinks a:hover{color:var(--ink);}
+  .navburger{display:none; flex-direction:column; gap:4px; cursor:pointer; background:none; border:none; padding:6px;}
+  .navburger span{width:20px; height:2px; background:var(--ink); transition:transform .25s ease, opacity .25s ease;}
+  .navburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+  .navburger.open span:nth-child(2){opacity:0;}
+  .navburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+  .mobile-menu{display:none; flex-direction:column; max-height:0; overflow:hidden; transition:max-height .3s ease;}
+  .mobile-menu.open{max-height:280px; border-top:1.5px solid var(--line-strong);}
+  .mobile-menu a{padding:16px 28px; font-family:'IBM Plex Mono', monospace; font-size:13.5px; color:var(--muted); border-bottom:1px solid var(--line);}
+  .mobile-menu a:hover{color:var(--ink);}
+
+  /* ===== MASTHEAD ===== */
+  .masthead{padding:54px 0 0; text-align:center; overflow:hidden;}
+  .masthead .eyebrow-top{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--muted);
+    letter-spacing:.15em; text-transform:uppercase; margin-bottom:34px;
+  }
+  .masthead .eyebrow-top .blink{color:var(--accent); animation:blink 1.1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .masthead h1{
+    font-size:clamp(58px, 13vw, 158px);
+    line-height:0.95;
+    letter-spacing:-0.01em;
+    text-transform:uppercase;
+    padding-top:0.12em;
+  }
+  .masthead .sig{
+    font-size:clamp(30px, 6vw, 52px);
+    color:var(--accent);
+    margin-top:-6px;
+    transform:rotate(-2deg);
+    display:inline-block;
+  }
+  .masthead .role-line{
+    font-family:'IBM Plex Mono', monospace; font-size:14px; color:var(--muted);
+    margin-top:18px; letter-spacing:.03em;
+  }
+  .masthead .role-line strong{color:var(--ink); font-weight:600;}
+  .rule{height:2px; background:var(--line-strong); width:100%; margin-top:36px;}
+  .rule.thin{height:1px; background:var(--line);}
+
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:28px 0 34px;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:13.5px;
+    padding:13px 26px;
+    display:inline-flex; align-items:center; gap:8px;
+    border:1.5px solid var(--line-strong);
+    transition:transform .15s ease, background .15s ease, color .15s ease;
+  }
+  .btn-primary{background:var(--ink); color:var(--paper);}
+  .btn-primary:hover{background:var(--accent); border-color:var(--accent); transform:translateY(-2px);}
+  .btn-ghost{color:var(--ink); background:transparent;}
+  .btn-ghost:hover{background:var(--ink); color:var(--paper); transform:translateY(-2px);}
+  .quicklinks{display:flex; gap:22px; justify-content:center; font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--muted); padding-bottom:40px;}
+  .quicklinks a{display:flex; align-items:center; gap:6px; border-bottom:1px solid transparent; transition:color .2s;}
+  .quicklinks a:hover{color:var(--ink); border-color:var(--ink);}
+  .quicklinks svg{width:14px; height:14px;}
+
+  /* ===== SECTION SHARED ===== */
+  section{padding:70px 0; border-top:1.5px solid var(--line-strong);}
+  .section-head{display:flex; align-items:baseline; gap:16px; margin-bottom:36px; flex-wrap:wrap;}
+  .section-num{font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--accent);}
+  .section-head h2{font-size:clamp(30px,4.4vw,46px); text-transform:uppercase; letter-spacing:-0.01em;}
+
+  /* ===== SOBRE ===== */
+  .about-grid{display:grid; grid-template-columns:1fr 230px; gap:40px; align-items:start;}
+  .about-photo{
+    aspect-ratio:1/1; overflow:hidden; border:1.5px solid var(--line-strong); background:var(--paper);
+    border-radius:50%; margin:0 auto;
+  }
+  .about-photo img{width:100%; height:100%; object-fit:cover; object-position:center 15%;}
+  .about-cap{
+    text-align:center; margin-top:14px;
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.06em;
+    color:var(--muted); display:flex; justify-content:center; gap:10px;
+  }
+  .about-cap .g{color:var(--accent);}
+  .about-text .name{font-family:'Yellowtail', cursive; font-size:30px; color:var(--accent); margin-bottom:14px; display:block;}
+  .about-text p{color:var(--muted); margin-bottom:16px; font-size:15.5px; max-width:60ch;}
+  .about-facts{display:grid; grid-template-columns:1fr 1fr; gap:1px; margin-top:28px; background:var(--line-strong); border:1.5px solid var(--line-strong);}
+  .fact{background:var(--paper); padding:16px 18px;}
+  .fact .k{font-family:'IBM Plex Mono', monospace; font-size:10px; color:var(--accent); text-transform:uppercase; letter-spacing:.08em; margin-bottom:4px;}
+  .fact .v{font-size:14px; font-weight:500;}
+
+  /* ===== ATUO COMO ===== */
+  #atuo{background:var(--ink); color:var(--paper); border-top:1.5px solid var(--line-strong);}
+  #atuo .section-num{color:var(--accent);}
+  #atuo .tag-label{color:var(--accent);}
+  #atuo .tag-label::before{color:#8a8a86;}
+  .atuo-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;}
+  .role-list{list-style:none;}
+  .role-list li{
+    font-family:'Archivo Black', sans-serif; font-size:clamp(20px,3vw,30px);
+    text-transform:uppercase; padding:16px 0; border-bottom:1px solid rgba(255,255,255,0.14);
+    display:flex; align-items:center; gap:16px;
+  }
+  .role-list li:first-child{padding-top:0;}
+  .role-list .idx{font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--accent); font-weight:400;}
+  .code-card{
+    background:#111; border:1px solid rgba(255,255,255,0.14); border-radius:6px; overflow:hidden;
+  }
+  .code-bar{display:flex; align-items:center; gap:7px; padding:12px 14px; background:#181818; border-bottom:1px solid rgba(255,255,255,0.1);}
+  .code-dot{width:10px; height:10px; border-radius:50%;}
+  .code-bar .r{background:#ff5f57;} .code-bar .y{background:#febc2e;} .code-bar .g{background:#28c840;}
+  .code-bar .fname{font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8a8a86; margin-left:8px;}
+  .code-body{padding:22px 20px; font-family:'IBM Plex Mono', monospace; font-size:13px; line-height:1.9;}
+  .code-body .c-key{color:#7dd3fc;}
+  .code-body .c-str{color:var(--accent);}
+  .code-body .c-mut{color:#8a8a86;}
+  .code-body .c-punc{color:#8a8a86;}
+
+  /* ===== PROJECTS ===== */
+  .projects{display:flex; flex-direction:column;}
+  .proj-row{
+    display:grid; grid-template-columns:70px 1fr auto; gap:24px; align-items:start;
+    padding:28px 0; border-bottom:1.5px solid var(--line-strong);
+  }
+  .proj-row:first-child{border-top:1.5px solid var(--line-strong);}
+  .proj-num{font-family:'Anton', sans-serif; font-size:36px; color:var(--line-strong); opacity:.35;}
+  .proj-body h3{font-family:'Archivo Black', sans-serif; font-size:20px; text-transform:uppercase; margin-bottom:8px;}
+  .proj-body p{color:var(--muted); font-size:14.5px; margin-bottom:12px; max-width:60ch;}
+  .proj-stack{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{font-family:'IBM Plex Mono', monospace; font-size:11px; border:1px solid var(--line-strong); padding:3px 10px;}
+  .proj-side{display:flex; flex-direction:column; align-items:flex-end; gap:10px; text-align:right;}
+  .status{font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:.06em; text-transform:uppercase; padding:4px 10px; border:1px solid; white-space:nowrap;}
+  .status.live{color:var(--accent); border-color:var(--accent);}
+  .status.wip{color:#B8860B; border-color:#B8860B;}
+  .proj-link{font-family:'IBM Plex Mono', monospace; font-size:12.5px; display:flex; align-items:center; gap:6px; border-bottom:1px solid var(--ink);}
+  .proj-link:hover{color:var(--accent); border-color:var(--accent);}
+  .proj-link svg{width:13px; height:13px;}
+
+  /* ===== STACK ===== */
+  #stack{background:var(--paper);}
+  .skills-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line-strong); border:1.5px solid var(--line-strong);}
+  .skillgroup{background:var(--paper); padding:22px 20px;}
+  .skillgroup .k{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--accent); text-transform:uppercase; letter-spacing:.08em; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--line);}
+  .skillgroup ul{list-style:none; display:flex; flex-direction:column; gap:9px;}
+  .skillgroup li{font-size:14px; font-weight:500;}
+  .skillgroup li.learning{color:var(--muted); font-weight:400; font-style:italic;}
+
+  /* ===== TRAJETORIA ===== */
+  .timeline{border-top:1.5px solid var(--line-strong);}
+  .tl-item{display:grid; grid-template-columns:160px 1fr; gap:24px; padding:26px 0; border-bottom:1.5px solid var(--line-strong);}
+  .tl-date{font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--accent);}
+  .tl-item h3{font-family:'Archivo Black', sans-serif; font-size:17px; text-transform:uppercase; margin-bottom:4px;}
+  .tl-item .org{font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--muted); margin-bottom:8px; display:block;}
+  .tl-item ul{color:var(--muted); font-size:13.5px; padding-left:18px;}
+  .tl-item li{margin-bottom:4px;}
+
+  /* ===== CONTATO ===== */
+  footer{background:var(--ink); color:var(--paper); padding:80px 0 34px; border-top:1.5px solid var(--line-strong);}
+  footer .tag-label{color:var(--accent);}
+  footer .tag-label::before{color:#8a8a86;}
+  .contact-mast{font-size:clamp(40px,8vw,86px); text-transform:uppercase; line-height:0.92; margin-bottom:22px;}
+  .contact-mast .script{color:var(--accent); text-transform:none;}
+  footer p.lede{color:#b7b6b2; max-width:56ch; font-size:15.5px; margin-bottom:34px;}
+  .contact-methods{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:56px;}
+  footer .btn-ghost{color:var(--paper); border-color:rgba(255,255,255,0.3);}
+  footer .btn-ghost:hover{background:var(--paper); color:var(--ink);}
+  footer .btn-primary{background:var(--accent); border-color:var(--accent); color:#0A0A0A;}
+  footer .btn-primary:hover{background:var(--paper); border-color:var(--paper); color:var(--ink);}
+  .footbar{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:#8a8a86; border-top:1px solid rgba(255,255,255,0.15); padding-top:24px;}
+
+  @media (max-width:860px){
+    .navlinks{display:none;}
+    .navburger{display:flex;}
+    .mobile-menu{display:flex;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-photo{max-width:220px;}
+    .atuo-grid{grid-template-columns:1fr; gap:36px;}
+    .skills-grid{grid-template-columns:1fr 1fr;}
+    .proj-row{grid-template-columns:44px 1fr; }
+    .proj-side{grid-column:1/-1; flex-direction:row; align-items:center; justify-content:space-between; text-align:left; padding-top:6px;}
+    .tl-item{grid-template-columns:1fr;}
+    .wrap{padding:0 22px;}
+    section{padding:56px 0;}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 18px;}
+    .skills-grid{grid-template-columns:1fr;}
+    .about-facts{grid-template-columns:1fr;}
+    .cta-row{flex-direction:column; align-items:stretch;}
+    .btn{justify-content:center;}
+    .contact-methods{flex-direction:column; align-items:stretch;}
+    .quicklinks{gap:12px 16px; flex-wrap:wrap;}
+    .footbar{flex-direction:column; align-items:flex-start;}
+    section{padding:48px 0;}
+    .role-list li{font-size:19px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .blink{animation:none;}
+    .btn:hover{transform:none;}
+  }
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="navlogo">beatriz<span class="dot">.</span>dev</div>
+    <div class="navlinks">
+      <a href="#sobre">sobre</a>
+      <a href="#atuo">atuo como</a>
+      <a href="#projetos">projetos</a>
+      <a href="#stack">stack</a>
+      <a href="#trajetoria">trajetória</a>
+      <a href="#contato">contato</a>
+    </div>
+    <button class="navburger" id="navburger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#sobre">sobre</a>
+    <a href="#atuo">atuo como</a>
+    <a href="#projetos">projetos</a>
+    <a href="#stack">stack</a>
+    <a href="#trajetoria">trajetória</a>
+    <a href="#contato">contato</a>
+  </div>
+</nav>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow-top">disponível para novas oportunidades <span class="blink">_</span></div>
+    <h1 class="mast-font">Portfólio</h1>
+    <span class="sig script">Beatriz Farias</span>
+    <div class="role-line">
+      <strong>Desenvolvedora Web Fullstack</strong> em formação · Engenharia da Computação, 8º semestre
+    </div>
+    <div class="cta-row">
+      <a href="#projetos" class="btn btn-primary">Ver projetos →</a>
+      <a href="#contato" class="btn btn-ghost">Entrar em contato</a>
+    </div>
+    <div class="quicklinks">
+      <a href="https://github.com/Beatrizfarias01" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        github
+      </a>
+      <a href="mailto:beatriz.16.farias@icloud.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        email
+      </a>
+      <a href="tel:+5577988623619">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        whatsapp
+      </a>
+    </div>
+  </div>
+</header>
+
+<section id="sobre">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num mono">01</span>
+      <h2 class="block-font">Sobre mim</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="name">Beatriz Farias</span>
+        <p>Estou no 8º semestre de Engenharia da Computação na FAINOR, com aulas pela manhã e o resto do dia dedicado a projetos práticos. Comecei pelo curso técnico de Programador Web no SENAI e desde então venho me aprofundando em desenvolvimento fullstack — hoje trabalho principalmente com Next.js no frontend e FastAPI ou Node.js no backend.</p>
+        <p>Antes da programação, passei quase três anos no atendimento ao público em uma rede de farmácias — foi ali que desenvolvi a paciência para ouvir um problema até o fim antes de propor solução, uma habilidade que uso todo dia ao desenhar sistemas.</p>
+        <p>Estou em busca da minha primeira oportunidade como desenvolvedora: gosto de trabalhar em equipe, tenho facilidade para aprender tecnologias novas e levo organização e compromisso para tudo que assumo.</p>
+        <div class="about-facts">
+          <div class="fact"><div class="k">Formação</div><div class="v">Eng. da Computação — FAINOR</div></div>
+          <div class="fact"><div class="k">Previsão</div><div class="v">Conclusão em 2027</div></div>
+          <div class="fact"><div class="k">Foco atual</div><div class="v">Full Stack JS/TS</div></div>
+          <div class="fact"><div class="k">Idioma</div><div class="v">Inglês básico</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="about-photo">
+          <img src="beatriz.jpg" alt="Foto de Beatriz Farias">
+        </div>
+        <div class="about-cap"><span>VITÓRIA DA CONQUISTA, BA</span><span class="g">● ONLINE</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="atuo">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num mono">02</span>
+      <h2 class="block-font">Atuo como</h2>
+    </div>
+    <div class="atuo-grid">
+      <ul class="role-list">
+        <li><span class="idx">01</span> Frontend Developer</li>
+        <li><span class="idx">02</span> Backend Developer</li>
+        <li><span class="idx">03</span> Fullstack em formação</li>
+        <li><span class="idx">04</span> Estudante de Eng. da Computação</li>
+      </ul>
+      <div class="code-card">
+        <div class="code-bar">
+          <span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span>
+          <span class="fname">beatriz.json</span>
+        </div>
+        <div class="code-body">
+<span class="c-punc">{</span><br>
+&nbsp;&nbsp;<span class="c-key">"nome"</span><span class="c-punc">:</span> <span class="c-str">"Beatriz Farias"</span><span class="c-punc">,</span><br>
+&nbsp;&nbsp;<span class="c-key">"cargo"</span><span class="c-punc">:</span> <span class="c-str">"Fullstack Developer"</span><span class="c-punc">,</span><br>
+&nbsp;&nbsp;<span class="c-key">"stack"</span><span class="c-punc">:</span> <span class="c-mut">[</span><span class="c-str">"Next.js"</span><span class="c-punc">,</span> <span class="c-str">"FastAPI"</span><span class="c-punc">,</span> <span class="c-str">"TypeScript"</span><span class="c-mut">]</span><span class="c-punc">,</span><br>
+&nbsp;&nbsp;<span class="c-key">"local"</span><span class="c-punc">:</span> <span class="c-str">"Vitória da Conquista, BA"</span><span class="c-punc">,</span><br>
+&nbsp;&nbsp;<span class="c-key">"status"</span><span class="c-punc">:</span> <span class="c-str">"open to work"</span><br>
+<span class="c-punc">}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num mono">03</span>
+      <h2 class="block-font">Projetos</h2>
+    </div>
+    <div class="projects">
+
+      <div class="proj-row">
+        <div class="proj-num mast-font">01</div>
+        <div class="proj-body">
+          <h3>AutoReminder Contábil</h3>
+          <p>Micro SaaS de lembretes financeiros para escritórios de contabilidade. Automatiza o envio de avisos de vencimento via WhatsApp, reduzindo a inadimplência dos clientes.</p>
+          <div class="proj-stack">
+            <span class="chip">Next.js</span><span class="chip">FastAPI</span><span class="chip">WhatsApp API</span><span class="chip">Micro SaaS</span>
+          </div>
+        </div>
+        <div class="proj-side">
+          <span class="status live">Solo</span>
+          <a href="https://github.com/Beatrizfarias01" target="_blank" rel="noopener" class="proj-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18c-4.51 2-5-2-7-2m14 4v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 6.77 5.07 5.07 0 0 0 19.91 3S18.73 2.65 16 4.48a13.38 13.38 0 0 0-7 0C6.27 2.65 5.09 3 5.09 3A5.07 5.07 0 0 0 5 6.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 20.13V23"/></svg>
+            repositório
+          </a>
+        </div>
+      </div>
+
+      <div class="proj-row">
+        <div class="proj-num mast-font">02</div>
+        <div class="proj-body">
+          <h3>Blog Pessoal</h3>
+          <p>Blog fullstack construído do zero, com foco em boas práticas de arquitetura usando o App Router do Next.js. Área pública para leitura dos posts e painel administrativo protegido — login via NextAuth, CRUD completo e geração automática de slug.</p>
+          <div class="proj-stack">
+            <span class="chip">Next.js 15</span><span class="chip">TypeScript</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">NextAuth</span>
+          </div>
+        </div>
+        <div class="proj-side">
+          <span class="status live">Solo</span>
+          <a href="https://github.com/Beatrizfarias01" target="_blank" rel="noopener" class="proj-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18c-4.51 2-5-2-7-2m14 4v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 6.77 5.07 5.07 0 0 0 19.91 3S18.73 2.65 16 4.48a13.38 13.38 0 0 0-7 0C6.27 2.65 5.09 3 5.09 3A5.07 5.07 0 0 0 5 6.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 20.13V23"/></svg>
+            repositório
+          </a>
+        </div>
+      </div>
+
+      <div class="proj-row">
+        <div class="proj-num mast-font">03</div>
+        <div class="proj-body">
+          <h3>Contabilidade Lima — Landing Page</h3>
+          <p>Site institucional para um escritório de contabilidade, pensado para conversão rápida: canal direto de contato com o cliente por telefone e WhatsApp, sem fricção.</p>
+          <div class="proj-stack">
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+          </div>
+        </div>
+        <div class="proj-side">
+          <span class="status live">Solo</span>
+          <a href="https://github.com/Beatrizfarias01/Contabiliadade-Lima--Landing-Page" target="_blank" rel="noopener" class="proj-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18c-4.51 2-5-2-7-2m14 4v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 6.77 5.07 5.07 0 0 0 19.91 3S18.73 2.65 16 4.48a13.38 13.38 0 0 0-7 0C6.27 2.65 5.09 3 5.09 3A5.07 5.07 0 0 0 5 6.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 20.13V23"/></svg>
+            repositório
+          </a>
+        </div>
+      </div>
+
+      <div class="proj-row">
+        <div class="proj-num mast-font">04</div>
+        <div class="proj-body">
+          <h3>FastPep</h3>
+          <p>Projeto em grupo: estrutura de agendamento para clínicas com apoio de IA, pensada para organizar horários e reduzir faltas. Ainda em desenvolvimento.</p>
+          <div class="proj-stack">
+            <span class="chip">Trabalho em equipe</span><span class="chip">Java</span><span class="chip">IA</span><span class="chip">Agendamento</span>
+          </div>
+        </div>
+        <div class="proj-side">
+          <span class="status wip">Em andamento</span>
+          <a href="https://github.com/Beatrizfarias01" target="_blank" rel="noopener" class="proj-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18c-4.51 2-5-2-7-2m14 4v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 6.77 5.07 5.07 0 0 0 19.91 3S18.73 2.65 16 4.48a13.38 13.38 0 0 0-7 0C6.27 2.65 5.09 3 5.09 3A5.07 5.07 0 0 0 5 6.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 20.13V23"/></svg>
+            repositório
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num mono">04</span>
+      <h2 class="block-font">Stack</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skillgroup">
+        <div class="k">Linguagens</div>
+        <ul>
+          <li>JavaScript</li>
+          <li>TypeScript</li>
+          <li>HTML &amp; CSS</li>
+          <li>C++</li>
+        </ul>
+      </div>
+      <div class="skillgroup">
+        <div class="k">Frameworks</div>
+        <ul>
+          <li>Next.js</li>
+          <li>Node.js</li>
+          <li class="learning">React — aprendendo</li>
+        </ul>
+      </div>
+      <div class="skillgroup">
+        <div class="k">Dados</div>
+        <ul>
+          <li>PostgreSQL</li>
+          <li>MySQL</li>
+          <li class="learning">MongoDB — aprendendo</li>
+          <li>Prisma ORM</li>
+        </ul>
+      </div>
+      <div class="skillgroup">
+        <div class="k">Fluxo &amp; outros</div>
+        <ul>
+          <li>Git &amp; GitHub</li>
+          <li>Vercel</li>
+          <li>Pacote Office</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trajetoria">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num mono">05</span>
+      <h2 class="block-font">Trajetória</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">2025 — em andamento</div>
+        <div>
+          <h3>Full Stack com Node, JavaScript e TypeScript</h3>
+          <span class="org">Curso complementar</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Out/2025 — Mar/2026</div>
+        <div>
+          <h3>Programador Web</h3>
+          <span class="org">SENAI</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Abr/2022 — Fev/2025</div>
+        <div>
+          <h3>Atendente</h3>
+          <span class="org">Farmácias Ultra Econômica</span>
+          <ul>
+            <li>Comunicação clara e resolução de dúvidas sob demanda constante</li>
+            <li>Rotina de trabalho em equipe com foco em qualidade de atendimento</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Mar/2023 — Dez/2027 (previsto)</div>
+        <div>
+          <h3>Engenharia da Computação</h3>
+          <span class="org">FAINOR — Faculdade Independente do Nordeste</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contato">
+  <div class="wrap">
+    <div class="tag-label">Contato</div>
+    <h2 class="contact-mast mast-font">Bora <span class="script">conversar?</span></h2>
+    <p class="lede">Estou em busca da minha primeira oportunidade como desenvolvedora — estágio ou júnior. Se você tem uma vaga, um projeto ou só quer trocar uma ideia sobre código, me chama.</p>
+    <div class="contact-methods">
+      <a href="mailto:beatriz.16.farias@icloud.com" class="btn btn-primary">Enviar e-mail</a>
+      <a href="tel:+5577988623619" class="btn btn-ghost">(77) 9 8862-3619</a>
+      <a href="https://github.com/Beatrizfarias01" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+    </div>
+    <div class="footbar">
+      <span>Vitória da Conquista, BA</span>
+      <span>Beatriz Farias Santos © 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const navburger = document.getElementById('navburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  navburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    navburger.classList.toggle('open', isOpen);
+    navburger.setAttribute('aria-expanded', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      navburger.classList.remove('open');
+      navburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  document.querySelectorAll('.proj-row, .fact, .skillgroup, .tl-item').forEach((el) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(14px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+  });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.1});
+  document.querySelectorAll('.proj-row, .fact, .skillgroup, .tl-item').forEach(el => io.observe(el));
+
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.proj-row, .fact, .skillgroup, .tl-item').forEach(el=>{
+      el.style.opacity='1'; el.style.transform='none'; el.style.transition='none';
+    });
+  }
+</script>
+
+</body>
+</html>
